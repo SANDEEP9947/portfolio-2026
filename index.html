@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANDEEP_C // Lead Product Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root {
+            --bg: #F4D03F;
+            --accent: #FF006A;
+            --secondary: #00F5FF;
+            --black: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--black);
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .unbounded {
+            font-family: 'Unbounded', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .brutal-border {
+            border: 4px solid var(--black);
+        }
+
+        .brutal-shadow {
+            box-shadow: 8px 8px 0px 0px var(--black);
+            transition: all 0.2s ease;
+        }
+
+        .brutal-shadow:hover {
+            box-shadow: 12px 12px 0px 0px var(--black);
+            transform: translate(-4px, -4px);
+        }
+
+        .brutal-shadow-pink {
+            box-shadow: 8px 8px 0px 0px var(--accent);
+        }
+
+        .brutal-btn {
+            background: var(--accent);
+            border: 4px solid var(--black);
+            padding: 1rem 2rem;
+            font-weight: 900;
+            box-shadow: 6px 6px 0px 0px var(--black);
+            transition: all 0.1s;
+        }
+
+        .brutal-btn:active {
+            box-shadow: 0px 0px 0px 0px var(--black);
+            transform: translate(6px, 6px);
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 24px;
+            height: 24px;
+            background: var(--black);
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 700;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            bottom: -4px;
+            left: 0;
+            background: var(--black);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .card-cyan { background: var(--secondary); }
+        .card-pink { background: var(--accent); color: white; }
+        .card-white { background: var(--white); }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-4 right-4 md:top-8 md:left-8 md:right-8 z-50 flex justify-between items-center brutal-border bg-white p-4 brutal-shadow">
+        <div class="text-2xl font-black unbounded">SANDEEP_C.</div>
+        <div class="hidden md:flex gap-8">
+            <a href="#work" class="nav-link">PROJECTS</a>
+            <a href="#about" class="nav-link">EXPERIENCE</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </div>
+        <a href="mailto:csandeepc9947@gmail.com" class="brutal-btn text-sm py-2 px-4">LET'S TALK</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-start pt-32 pb-20">
+        <div class="relative w-full">
+            <h1 class="text-6xl md:text-9xl font-black leading-none mb-8">
+                PRODUCT<br>
+                <span class="bg-black text-white px-4">STRATEGIST</span><br>
+                & DESIGNER.
+            </h1>
+            
+            <div class="absolute -top-10 right-10 hidden lg:block floating">
+                <div class="bg-white p-6 brutal-border brutal-shadow transform rotate-6 max-w-xs">
+                    <p class="font-bold">"8+ YEARS OF TURNING USER PAIN INTO PRODUCT GAIN."</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-xl md:text-2xl font-medium max-w-3xl mb-12">
+            Currently Leading Design at <span class="bg-black text-white px-2">BrightCHAMPS</span>. I specialize in scaling EdTech and SaaS platforms through conversion-focused UX and robust design systems.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+            <a href="#work" class="brutal-btn text-xl">VIEW WORK</a>
+            <button class="brutal-border bg-white p-4 font-bold brutal-shadow flex items-center gap-2">
+                <i data-lucide="download" class="w-5 h-5"></i> DOWNLOAD RESUME
+            </button>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="w-screen -mx-4 md:-mx-8 bg-black text-white py-6 overflow-hidden mb-20 -rotate-1">
+        <div class="marquee flex gap-8">
+            <span class="text-4xl font-black">UX RESEARCH / UI DESIGN / DESIGN SYSTEMS / SAAS / EDTECH / LEADERSHIP / FIGMA / PROTOTYPING / </span>
+            <span class="text-4xl font-black">UX RESEARCH / UI DESIGN / DESIGN SYSTEMS / SAAS / EDTECH / LEADERSHIP / FIGMA / PROTOTYPING / </span>
+        </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <section id="work" class="mb-32">
+        <h2 class="text-5xl font-black mb-12 flex items-center gap-4">
+            FEATURED IMPACT <i data-lucide="zap" class="w-12 h-12 text-black fill-current"></i>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Project 1: BrightCHAMPS -->
+            <div class="group">
+                <div class="brutal-border brutal-shadow card-cyan h-96 mb-6 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                    <div class="text-white bg-black p-4 brutal-border mb-4 font-black text-5xl z-10">19.2%</div>
+                    <div class="font-bold text-xl z-10">TRIAL-TO-PAID CONVERSION</div>
+                    <!-- Background Pattern -->
+                    <div class="absolute inset-0 opacity-10 flex flex-wrap gap-4 p-4 pointer-events-none">
+                        <i data-lucide="graduation-cap" class="w-24 h-24"></i>
+                        <i data-lucide="line-chart" class="w-24 h-24"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-black mb-2">BRIGHTCHAMPS PLATFORM</h3>
+                <p class="text-lg font-bold mb-4">Led end-to-end design for self-learning K-10 products, improving conversion by 3x and completion rates to 93%.</p>
+                <div class="flex gap-2">
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">LEAD DESIGN</span>
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">GAMIFICATION</span>
+                </div>
+            </div>
+
+            <!-- Project 2: Trustt -->
+            <div class="group">
+                <div class="brutal-border brutal-shadow card-pink h-96 mb-6 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                    <div class="text-black bg-white p-4 brutal-border mb-4 font-black text-5xl z-10">30%</div>
+                    <div class="font-bold text-xl z-10">HANDOFF EFFICIENCY</div>
+                    <div class="absolute inset-0 opacity-20 flex items-center justify-center">
+                        <i data-lucide="layout" class="w-64 h-64"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-black mb-2">TRUSTT B2B SAAS</h3>
+                <p class="text-lg font-bold mb-4">Built scalable design systems and intuitive onboarding flows for fintech and B2B SaaS environments.</p>
+                <div class="flex gap-2">
+                    <span class="bg-white px-3 py-1 brutal-border font-bold text-black">DESIGN SYSTEMS</span>
+                    <span class="bg-white px-3 py-1 brutal-border font-bold text-black">B2B</span>
+                </div>
+            </div>
+
+            <!-- Project 3: Poppymellow -->
+            <div class="group">
+                <div class="brutal-border brutal-shadow card-white h-96 mb-6 flex flex-col items-center justify-center p-8 text-center bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                    <div class="font-black text-6xl tracking-tighter transform -rotate-3 mb-4">POPPY MELLOW</div>
+                    <p class="font-bold bg-yellow-400 px-2">CREATIVE LAB & BRANDING</p>
+                </div>
+                <h3 class="text-3xl font-black mb-2">POPPYMELLOW.COM</h3>
+                <p class="text-lg font-bold mb-4">An entrepreneurial venture exploring pop-inspired visual systems and expressive storytelling.</p>
+                <div class="flex gap-2">
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">IDENTITY</span>
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">ENTREPRENEURSHIP</span>
+                </div>
+            </div>
+
+            <!-- Project 4: CampK12 -->
+            <div class="group">
+                <div class="brutal-border brutal-shadow bg-green-400 h-96 mb-6 flex items-center justify-center">
+                    <i data-lucide="monitor" class="w-32 h-32 text-black"></i>
+                </div>
+                <h3 class="text-3xl font-black mb-2">CAMP K12 DASHBOARD</h3>
+                <p class="text-lg font-bold mb-4">Responsive mobile-first coding interfaces and student dashboards focused on retention.</p>
+                <div class="flex gap-2">
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">UI/UX</span>
+                    <span class="bg-white px-3 py-1 brutal-border font-bold">RETENTION</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="about" class="mb-32">
+        <div class="brutal-border bg-white p-8 md:p-16 brutal-shadow">
+            <h2 class="text-5xl font-black mb-12">THE CAREER ARC</h2>
+            <div class="space-y-12">
+                <!-- Role 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 border-b-4 border-black pb-8">
+                    <div class="text-xl font-black">2023 - NOW</div>
+                    <div class="md:col-span-2">
+                        <h4 class="text-2xl font-black mb-2">LEAD DESIGNER // BrightCHAMPS</h4>
+                        <p class="font-bold opacity-80 mb-4">Mentoring a 3-member team and leading K-10 platform strategy. Established centralized design systems for faster engineering handoff.</p>
+                    </div>
+                    <div class="flex justify-end items-start italic font-bold text-accent">BANGALORE</div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 border-b-4 border-black pb-8">
+                    <div class="text-xl font-black">2021 - 2023</div>
+                    <div class="md:col-span-2">
+                        <h4 class="text-2xl font-black mb-2">PRODUCT DESIGNER // CampK12</h4>
+                        <p class="font-bold opacity-80 mb-4">Designed student/parent dashboards and SEO landing pages to increase course discoverability and signups.</p>
+                    </div>
+                    <div class="flex justify-end items-start italic font-bold">BANGALORE</div>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-xl font-black">2019 - 2021</div>
+                    <div class="md:col-span-2">
+                        <h4 class="text-2xl font-black mb-2">UI/UX DESIGNER // Trustt</h4>
+                        <p class="font-bold opacity-80 mb-4">Led the UI team for B2B SaaS dashboards. Conducted deep field studies and research to shape core product decisions.</p>
+                    </div>
+                    <div class="flex justify-end items-start italic font-bold">BANGALORE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Skills Summary -->
+    <section class="mb-32 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="brutal-border bg-black text-white p-8 brutal-shadow">
+            <h3 class="text-3xl font-black mb-6">SKILLS</h3>
+            <div class="flex flex-wrap gap-3">
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">UX RESEARCH</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">WIREFRAMING</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">PROTOTYPING</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">DESIGN SYSTEMS</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">FIGMA</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">ILLUSTRATIONS</span>
+                <span class="border-2 border-white px-4 py-2 font-bold hover:bg-white hover:text-black transition-colors">TYPOGRAPHY</span>
+            </div>
+        </div>
+        <div class="brutal-border bg-white p-8 brutal-shadow">
+            <h3 class="text-3xl font-black mb-6">EDUCATION</h3>
+            <div class="mb-4">
+                <h4 class="text-xl font-black">BACHELOR OF FINE ARTS (BFA)</h4>
+                <p class="font-bold">College of Fine Arts Trivandrum, Kerala</p>
+                <p class="italic">2013 - 2017</p>
+            </div>
+            <div class="mt-4 p-4 border-l-8 border-black bg-yellow-100">
+                <p class="font-bold italic">"Design is a team sport. I bridge the gap between stakeholders and engineers seamlessly."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="pb-20">
+        <div class="bg-black text-white p-12 brutal-border brutal-shadow-pink text-center">
+            <h2 class="text-5xl md:text-7xl font-black mb-8">BUILD THE FUTURE WITH ME.</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-12">
+                <div class="text-2xl font-bold flex items-center gap-2">
+                    <i data-lucide="mail"></i> csandeepc9947@gmail.com
+                </div>
+                <div class="text-2xl font-bold flex items-center gap-2">
+                    <i data-lucide="phone"></i> +91 9895761464
+                </div>
+            </div>
+            <a href="mailto:csandeepc9947@gmail.com" class="inline-block bg-[#00F5FF] text-black text-2xl md:text-4xl font-black p-8 brutal-border hover:bg-white transition-colors duration-200">
+                SEND AN INQUIRY
+            </a>
+            
+            <div class="mt-16 flex justify-center gap-8">
+                <a href="#" class="text-2xl font-bold hover:underline">DRIBBBLE</a>
+                <a href="#" class="text-2xl font-bold hover:underline">LINKEDIN</a>
+            </div>
+        </div>
+        <div class="mt-12 text-center font-black opacity-50">
+            © 2024 SANDEEP CHEMBRATH. 8+ YEARS OF PRODUCT EVOLUTION.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hover effects for cursor
+        const interactables = document.querySelectorAll('button, a, .group, .brutal-shadow');
+        interactables.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2.5)';
+                cursor.style.backgroundColor = 'white';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.backgroundColor = 'black';
+            });
+        });
+
+        // Simple Reveal Animation
+        const observerOptions = {
+            threshold: 0.05
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
